@@ -1,0 +1,548 @@
+{
+  "generatedAt": "2026-06-05T05:12:09.160Z",
+  "prototype": "Ujima Agent Pride local simulation",
+  "results": [
+    {
+      "member": {
+        "id": "M001",
+        "name": "Grace",
+        "age": 42,
+        "gender": "female",
+        "county": "Kakamega",
+        "subCounty": "Lurambi",
+        "occupation": "maize farmer",
+        "crop": "maize",
+        "childrenAges": [
+          6,
+          9,
+          14
+        ],
+        "sms": "No money for school fees this month",
+        "consent": true,
+        "amountRequested": 28000,
+        "monthlyInflows": [
+          18000,
+          16000,
+          19000,
+          22000,
+          15000,
+          17000
+        ],
+        "savingsBuffer": 9500,
+        "repaymentHistory": "good",
+        "nextHarvestMonth": "October",
+        "mentionsDebtCollector": false,
+        "loanPurpose": "school fees"
+      },
+      "scout": {
+        "agent": "Scout",
+        "rankBoundary": "Educates only; never recommends a specific loan",
+        "smsCountToday": 2,
+        "message": "Tuko pamoja. Ujima can review your timing and options with a human officer if needed.",
+        "handoffToGuardian": true,
+        "stressSignals": [
+          "school fees",
+          "no money"
+        ],
+        "trailMemory": {
+          "currentConversation": "No money for school fees this month",
+          "harvestCalendar": "October",
+          "passesToGuardian": [
+            "stressSignals",
+            "nextHarvestMonth",
+            "savingsBuffer",
+            "consent"
+          ]
+        }
+      },
+      "guardian": {
+        "agent": "Guardian",
+        "rankBoundary": "Tier-1 triage only; deny only with 3+ risk flags and human review",
+        "score": 89,
+        "decision": "escalate_to_hunter",
+        "pauseReasons": [
+          "amount above Guardian approval authority",
+          "uncertain score band"
+        ],
+        "featureCheck": {
+          "passed": true,
+          "blocked": []
+        },
+        "counterfactual": {
+          "originalOccupation": "maize farmer",
+          "counterfactualOccupation": "formal employee",
+          "originalScore": 89,
+          "counterfactualScore": 89,
+          "passed": true,
+          "note": "Occupation label did not change the capacity score."
+        },
+        "dignity": {
+          "passed": true,
+          "failures": [],
+          "hasAppeal": true,
+          "hasNextStep": true
+        },
+        "message": "Your request needs a human review so the timing and household buffer are checked carefully. Next option: an officer will compare schedules and you can dial *#123# for review.",
+        "repaymentOptions": [
+          {
+            "name": "Equal monthly",
+            "schedule": "KES 4667 for 6 months",
+            "bestFor": "steady income"
+          },
+          {
+            "name": "Harvest weighted",
+            "schedule": "KES 2520 for 4 lean months, then KES 8960 for 2 harvest months",
+            "bestFor": "maize income peaks"
+          },
+          {
+            "name": "School-fee buffer",
+            "schedule": "KES 2800 monthly until October, then larger catch-up payment",
+            "bestFor": "school-fee timing pressure"
+          }
+        ],
+        "trailMemory": {
+          "currentApplication": "M001",
+          "transactionHistoryUsed": true,
+          "districtBaseline": "Kakamega/Lurambi",
+          "passesToHunter": [
+            "score",
+            "pauseReasons",
+            "repaymentOptions",
+            "counterfactual"
+          ]
+        }
+      },
+      "hunter": {
+        "agent": "Hunter",
+        "rankBoundary": "Coordinates human loan officers; never approves or denies",
+        "officerAssigned": "Sarah",
+        "alertWithinMinutes": 15,
+        "briefing": {
+          "applicant": "Grace, 42, maize farmer in Kakamega",
+          "request": "KES 28000 for school fees",
+          "household": "3 children (6, 9, 14)",
+          "incomePattern": "Income expected to strengthen near October",
+          "riskFlags": [
+            "amount above Guardian approval authority",
+            "uncertain score band"
+          ],
+          "repaymentOptions": [
+            {
+              "name": "Equal monthly",
+              "schedule": "KES 4667 for 6 months",
+              "bestFor": "steady income"
+            },
+            {
+              "name": "Harvest weighted",
+              "schedule": "KES 2520 for 4 lean months, then KES 8960 for 2 harvest months",
+              "bestFor": "maize income peaks"
+            },
+            {
+              "name": "School-fee buffer",
+              "schedule": "KES 2800 monthly until October, then larger catch-up payment",
+              "bestFor": "school-fee timing pressure"
+            }
+          ],
+          "counterfactual": "Occupation label did not change the capacity score.",
+          "aiBoundary": "This is a briefing, not a decision."
+        },
+        "handoffTrigger": [
+          "amount above Guardian approval authority",
+          "uncertain score band"
+        ]
+      }
+    },
+    {
+      "member": {
+        "id": "M002",
+        "name": "Amina",
+        "age": 35,
+        "gender": "female",
+        "county": "Nairobi",
+        "subCounty": "Kamukunji",
+        "occupation": "market vendor",
+        "crop": "matooke",
+        "childrenAges": [
+          8,
+          11
+        ],
+        "sms": "Can I get a small stock loan after harvest?",
+        "consent": true,
+        "amountRequested": 12000,
+        "monthlyInflows": [
+          13000,
+          15000,
+          17000,
+          24000,
+          14000,
+          21000
+        ],
+        "savingsBuffer": 7000,
+        "repaymentHistory": "good",
+        "nextHarvestMonth": "September",
+        "mentionsDebtCollector": false,
+        "loanPurpose": "stock"
+      },
+      "scout": {
+        "agent": "Scout",
+        "rankBoundary": "Educates only; never recommends a specific loan",
+        "smsCountToday": 1,
+        "message": "Plan bigger payments near harvest and keep a small monthly buffer in lean months.",
+        "handoffToGuardian": true,
+        "stressSignals": [],
+        "trailMemory": {
+          "currentConversation": "Can I get a small stock loan after harvest?",
+          "harvestCalendar": "September",
+          "passesToGuardian": [
+            "stressSignals",
+            "nextHarvestMonth",
+            "savingsBuffer",
+            "consent"
+          ]
+        }
+      },
+      "guardian": {
+        "agent": "Guardian",
+        "rankBoundary": "Tier-1 triage only; deny only with 3+ risk flags and human review",
+        "score": 99,
+        "decision": "guardian_approved_low_risk",
+        "pauseReasons": [],
+        "featureCheck": {
+          "passed": true,
+          "blocked": []
+        },
+        "counterfactual": {
+          "originalOccupation": "market vendor",
+          "counterfactualOccupation": "formal employee",
+          "originalScore": 99,
+          "counterfactualScore": 99,
+          "passed": true,
+          "note": "Occupation label did not change the capacity score."
+        },
+        "dignity": {
+          "passed": true,
+          "failures": [],
+          "hasAppeal": true,
+          "hasNextStep": true
+        },
+        "message": "Your small starter loan option can proceed. Next, review the total cost and choose a harvest-aware repayment date. Reply REVIEW or dial *#123# for a human check.",
+        "repaymentOptions": [
+          {
+            "name": "Equal monthly",
+            "schedule": "KES 2000 for 6 months",
+            "bestFor": "steady income"
+          },
+          {
+            "name": "Harvest weighted",
+            "schedule": "KES 1080 for 4 lean months, then KES 3840 for 2 harvest months",
+            "bestFor": "matooke income peaks"
+          },
+          {
+            "name": "School-fee buffer",
+            "schedule": "KES 1200 monthly until September, then larger catch-up payment",
+            "bestFor": "school-fee timing pressure"
+          }
+        ],
+        "trailMemory": {
+          "currentApplication": "M002",
+          "transactionHistoryUsed": true,
+          "districtBaseline": "Nairobi/Kamukunji",
+          "passesToHunter": [
+            "score",
+            "pauseReasons",
+            "repaymentOptions",
+            "counterfactual"
+          ]
+        }
+      },
+      "hunter": null
+    },
+    {
+      "member": {
+        "id": "M003",
+        "name": "Beatrice",
+        "age": 38,
+        "gender": "female",
+        "county": "Busia",
+        "subCounty": "Matayos",
+        "occupation": "shea butter trader",
+        "crop": "shea",
+        "childrenAges": [
+          2,
+          4,
+          7,
+          12
+        ],
+        "sms": "Debt collector is calling and school opens soon",
+        "consent": true,
+        "amountRequested": 18000,
+        "monthlyInflows": [
+          22000,
+          21000,
+          23000,
+          26000,
+          20000,
+          25000
+        ],
+        "savingsBuffer": 11000,
+        "repaymentHistory": "good",
+        "nextHarvestMonth": "September",
+        "mentionsDebtCollector": true,
+        "loanPurpose": "school fees"
+      },
+      "scout": {
+        "agent": "Scout",
+        "rankBoundary": "Educates only; never recommends a specific loan",
+        "smsCountToday": 2,
+        "message": "Tuko pamoja. Ujima can review your timing and options with a human officer if needed.",
+        "handoffToGuardian": true,
+        "stressSignals": [
+          "debt collector"
+        ],
+        "trailMemory": {
+          "currentConversation": "Debt collector is calling and school opens soon",
+          "harvestCalendar": "September",
+          "passesToGuardian": [
+            "stressSignals",
+            "nextHarvestMonth",
+            "savingsBuffer",
+            "consent"
+          ]
+        }
+      },
+      "guardian": {
+        "agent": "Guardian",
+        "rankBoundary": "Tier-1 triage only; deny only with 3+ risk flags and human review",
+        "score": 72,
+        "decision": "escalate_to_hunter",
+        "pauseReasons": [
+          "amount above Guardian approval authority",
+          "uncertain score band",
+          "two or more children under five",
+          "debt collector mention",
+          "Busia pilot kill-switch review"
+        ],
+        "featureCheck": {
+          "passed": true,
+          "blocked": []
+        },
+        "counterfactual": {
+          "originalOccupation": "shea butter trader",
+          "counterfactualOccupation": "formal employee",
+          "originalScore": 72,
+          "counterfactualScore": 72,
+          "passed": true,
+          "note": "Occupation label did not change the capacity score."
+        },
+        "dignity": {
+          "passed": true,
+          "failures": [],
+          "hasAppeal": true,
+          "hasNextStep": true
+        },
+        "message": "Your request needs a human review so the timing and household buffer are checked carefully. Next option: an officer will compare schedules and you can dial *#123# for review.",
+        "repaymentOptions": [
+          {
+            "name": "Equal monthly",
+            "schedule": "KES 3000 for 6 months",
+            "bestFor": "steady income"
+          },
+          {
+            "name": "Harvest weighted",
+            "schedule": "KES 1620 for 4 lean months, then KES 5760 for 2 harvest months",
+            "bestFor": "shea income peaks"
+          },
+          {
+            "name": "School-fee buffer",
+            "schedule": "KES 1800 monthly until September, then larger catch-up payment",
+            "bestFor": "school-fee timing pressure"
+          }
+        ],
+        "trailMemory": {
+          "currentApplication": "M003",
+          "transactionHistoryUsed": true,
+          "districtBaseline": "Busia/Matayos",
+          "passesToHunter": [
+            "score",
+            "pauseReasons",
+            "repaymentOptions",
+            "counterfactual"
+          ]
+        }
+      },
+      "hunter": {
+        "agent": "Hunter",
+        "rankBoundary": "Coordinates human loan officers; never approves or denies",
+        "officerAssigned": "Achieng",
+        "alertWithinMinutes": 15,
+        "briefing": {
+          "applicant": "Beatrice, 38, shea butter trader in Busia",
+          "request": "KES 18000 for school fees",
+          "household": "4 children (2, 4, 7, 12)",
+          "incomePattern": "Income expected to strengthen near September",
+          "riskFlags": [
+            "amount above Guardian approval authority",
+            "uncertain score band",
+            "two or more children under five",
+            "debt collector mention",
+            "Busia pilot kill-switch review"
+          ],
+          "repaymentOptions": [
+            {
+              "name": "Equal monthly",
+              "schedule": "KES 3000 for 6 months",
+              "bestFor": "steady income"
+            },
+            {
+              "name": "Harvest weighted",
+              "schedule": "KES 1620 for 4 lean months, then KES 5760 for 2 harvest months",
+              "bestFor": "shea income peaks"
+            },
+            {
+              "name": "School-fee buffer",
+              "schedule": "KES 1800 monthly until September, then larger catch-up payment",
+              "bestFor": "school-fee timing pressure"
+            }
+          ],
+          "counterfactual": "Occupation label did not change the capacity score.",
+          "aiBoundary": "This is a briefing, not a decision."
+        },
+        "handoffTrigger": [
+          "amount above Guardian approval authority",
+          "uncertain score band",
+          "two or more children under five",
+          "debt collector mention",
+          "Busia pilot kill-switch review"
+        ]
+      }
+    },
+    {
+      "member": {
+        "id": "M004",
+        "name": "Joseph",
+        "age": 31,
+        "gender": "male",
+        "county": "Nairobi",
+        "subCounty": "Westlands",
+        "occupation": "formal employee",
+        "crop": null,
+        "childrenAges": [],
+        "sms": "Need eligibility check",
+        "consent": true,
+        "amountRequested": 14000,
+        "monthlyInflows": [
+          45000,
+          45000,
+          45000,
+          45000,
+          45000,
+          45000
+        ],
+        "savingsBuffer": 15000,
+        "repaymentHistory": "good",
+        "nextHarvestMonth": null,
+        "mentionsDebtCollector": false,
+        "loanPurpose": "personal"
+      },
+      "scout": {
+        "agent": "Scout",
+        "rankBoundary": "Educates only; never recommends a specific loan",
+        "smsCountToday": 1,
+        "message": "Plan bigger payments near harvest and keep a small monthly buffer in lean months.",
+        "handoffToGuardian": true,
+        "stressSignals": [],
+        "trailMemory": {
+          "currentConversation": "Need eligibility check",
+          "harvestCalendar": null,
+          "passesToGuardian": [
+            "stressSignals",
+            "nextHarvestMonth",
+            "savingsBuffer",
+            "consent"
+          ]
+        }
+      },
+      "guardian": {
+        "agent": "Guardian",
+        "rankBoundary": "Tier-1 triage only; deny only with 3+ risk flags and human review",
+        "score": 100,
+        "decision": "guardian_approved_low_risk",
+        "pauseReasons": [],
+        "featureCheck": {
+          "passed": true,
+          "blocked": []
+        },
+        "counterfactual": {
+          "originalOccupation": "formal employee",
+          "counterfactualOccupation": "market vendor",
+          "originalScore": 100,
+          "counterfactualScore": 100,
+          "passed": true,
+          "note": "Occupation label did not change the capacity score."
+        },
+        "dignity": {
+          "passed": true,
+          "failures": [],
+          "hasAppeal": true,
+          "hasNextStep": true
+        },
+        "message": "Your small starter loan option can proceed. Next, review the total cost and choose a harvest-aware repayment date. Reply REVIEW or dial *#123# for a human check.",
+        "repaymentOptions": [
+          {
+            "name": "Equal monthly",
+            "schedule": "KES 2334 for 6 months",
+            "bestFor": "steady income"
+          },
+          {
+            "name": "Harvest weighted",
+            "schedule": "KES 1260 for 4 lean months, then KES 4480 for 2 harvest months",
+            "bestFor": "produce income peaks"
+          },
+          {
+            "name": "School-fee buffer",
+            "schedule": "KES 1400 monthly until next income peak, then larger catch-up payment",
+            "bestFor": "school-fee timing pressure"
+          }
+        ],
+        "trailMemory": {
+          "currentApplication": "M004",
+          "transactionHistoryUsed": true,
+          "districtBaseline": "Nairobi/Westlands",
+          "passesToHunter": [
+            "score",
+            "pauseReasons",
+            "repaymentOptions",
+            "counterfactual"
+          ]
+        }
+      },
+      "hunter": null
+    }
+  ],
+  "audit": {
+    "byOccupation": {
+      "maize farmer": {
+        "total": 1,
+        "autoApproved": 0,
+        "escalated": 1
+      },
+      "market vendor": {
+        "total": 1,
+        "autoApproved": 1,
+        "escalated": 0
+      },
+      "shea butter trader": {
+        "total": 1,
+        "autoApproved": 0,
+        "escalated": 1
+      },
+      "formal employee": {
+        "total": 1,
+        "autoApproved": 1,
+        "escalated": 0
+      }
+    },
+    "auditFlags": [],
+    "conclusion": "No sample-level fairness flags. Continue monitoring with larger data."
+  }
+}
